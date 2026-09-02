@@ -1,3 +1,7 @@
+"use client";
+
+import { useLanguage } from "../i18n/language-context";
+
 const ORIGIN = { x: 258, y: 322 };
 
 // Illustrative directions only — no specific trade lanes or destinations
@@ -11,12 +15,14 @@ const ROUTES = [
 ];
 
 export function ExportRouteMap() {
+  const { t } = useLanguage();
+
   return (
     <svg
       viewBox="0 0 800 460"
       className="h-auto w-full"
       role="img"
-      aria-label="Ilustração estilizada de rotas de exportação a partir de Moçambique para mercados internacionais"
+      aria-label={t.exportacao.mapAlt}
     >
       <defs>
         <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
@@ -67,7 +73,7 @@ export function ExportRouteMap() {
         letterSpacing="0.05em"
         fill="#ffffff"
       >
-        MOÇAMBIQUE
+        {t.exportacao.mapLabel}
       </text>
     </svg>
   );

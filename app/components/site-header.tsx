@@ -2,19 +2,16 @@
 
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { useLanguage } from "../i18n/language-context";
+import { LanguageSwitcher } from "./language-switcher";
 
-const NAV_LINKS = [
-  { label: "Início", href: "#inicio" },
-  { label: "Produção", href: "#producao" },
-  { label: "Cadeias Produtivas", href: "#cadeias" },
-  { label: "Exportação", href: "#exportacao" },
-  { label: "Sustentabilidade", href: "#sustentabilidade" },
-  { label: "Contacto", href: "#contacto" },
-];
+const NAV_HREFS = ["#inicio", "#producao", "#cadeias", "#exportacao", "#sustentabilidade", "#contacto"];
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const { t } = useLanguage();
+  const light = !scrolled && !open;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -42,35 +39,38 @@ export function SiteHeader() {
         </a>
 
         <nav className="hidden items-center gap-9 lg:flex">
-          {NAV_LINKS.map((link) => (
+          {NAV_HREFS.map((href, i) => (
             <a
-              key={link.href}
-              href={link.href}
+              key={href}
+              href={href}
               className={`text-[0.8125rem] font-medium tracking-wide transition-colors ${
                 scrolled
                   ? "text-ink-600 hover:text-forest-800"
                   : "text-white/85 hover:text-white"
               }`}
             >
-              {link.label}
+              {t.header.navLinks[i]}
             </a>
           ))}
         </nav>
 
-        <a
-          href="#contacto"
-          className={`hidden rounded-[4px] border px-5 py-2.5 text-[0.8125rem] font-semibold tracking-wide transition-colors lg:inline-block ${
-            scrolled
-              ? "border-forest-800 text-forest-800 hover:bg-forest-800 hover:text-white"
-              : "border-white/60 text-white hover:bg-white hover:text-forest-800"
-          }`}
-        >
-          Falar com a Equipa
-        </a>
+        <div className="hidden items-center gap-6 lg:flex">
+          <LanguageSwitcher light={light} />
+          <a
+            href="#contacto"
+            className={`inline-block rounded-[4px] border px-5 py-2.5 text-[0.8125rem] font-semibold tracking-wide transition-colors ${
+              scrolled
+                ? "border-forest-800 text-forest-800 hover:bg-forest-800 hover:text-white"
+                : "border-white/60 text-white hover:bg-white hover:text-forest-800"
+            }`}
+          >
+            {t.header.talkToTeam}
+          </a>
+        </div>
 
         <button
           type="button"
-          aria-label={open ? "Fechar menu" : "Abrir menu"}
+          aria-label={open ? t.header.closeMenu : t.header.openMenu}
           onClick={() => setOpen((v) => !v)}
           className={`lg:hidden ${scrolled || open ? "text-forest-800" : "text-white"}`}
         >
@@ -80,14 +80,14 @@ export function SiteHeader() {
 
       {open && (
         <nav className="flex flex-col gap-1 border-t border-line-100 bg-surface-0 px-6 pb-6 pt-2 lg:hidden">
-          {NAV_LINKS.map((link) => (
+          {NAV_HREFS.map((href, i) => (
             <a
-              key={link.href}
-              href={link.href}
+              key={href}
+              href={href}
               onClick={() => setOpen(false)}
               className="py-3 text-[0.9375rem] font-medium text-ink-900"
             >
-              {link.label}
+              {t.header.navLinks[i]}
             </a>
           ))}
           <a
@@ -95,8 +95,11 @@ export function SiteHeader() {
             onClick={() => setOpen(false)}
             className="mt-2 rounded-[4px] bg-forest-800 px-5 py-3 text-center text-[0.875rem] font-semibold text-white"
           >
-            Falar com a Equipa
+            {t.header.talkToTeam}
           </a>
+          <div className="mt-4 flex justify-center border-t border-line-100 pt-4">
+            <LanguageSwitcher />
+          </div>
         </nav>
       )}
     </header>

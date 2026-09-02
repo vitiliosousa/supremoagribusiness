@@ -1,64 +1,36 @@
+"use client";
+
 import Image from "next/image";
 import { Reveal } from "./reveal";
+import { useLanguage } from "../i18n/language-context";
 
-const CULTURES = [
-  {
-    name: "Arroz",
-    image: "/arroz.jpg",
-    description:
-      "Produção em várzeas irrigadas, com variedades de alto rendimento adaptadas ao clima moçambicano.",
-  },
-  {
-    name: "Milho",
-    image: "/milho.jpg",
-    description:
-      "Cultura base da segurança alimentar nacional, com potencial de excedente para exportação.",
-  },
-  {
-    name: "Feijão",
-    image: "/feijao.jpg",
-    description:
-      "Leguminosa de rotação que fortalece o solo e diversifica a cadeia produtiva.",
-  },
-  {
-    name: "Soja",
-    image: "/soja.jpg",
-    description:
-      "Oleaginosa de elevado valor comercial, processada localmente antes de seguir para exportação.",
-  },
-  {
-    name: "Gergelim",
-    image: "/gergelim.jpg",
-    description:
-      "Cultura de exportação com procura crescente em mercados internacionais.",
-  },
-];
+const CULTURE_IMAGES = ["/arroz.jpg", "/milho.jpg", "/feijao.jpg", "/soja.jpg", "/gergelim.jpg"];
 
 export function CadeiasProdutivas() {
+  const { t } = useLanguage();
+
   return (
     <section id="cadeias" className="bg-surface-0 py-24 lg:py-32">
       <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
         <Reveal className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
           <div className="max-w-xl">
-            <p className="thread-eyebrow text-gold-600">Cadeias Produtivas</p>
+            <p className="thread-eyebrow text-gold-600">{t.cadeiasProdutivas.eyebrow}</p>
             <h2 className="mt-5 text-balance font-serif text-[2rem] font-medium leading-tight text-forest-950 lg:text-[2.5rem]">
-              Cinco culturas, uma rede de valor integrada.
+              {t.cadeiasProdutivas.title}
             </h2>
           </div>
           <p className="max-w-sm text-[0.9375rem] leading-relaxed text-ink-600">
-            Cada cadeia é gerida de forma independente e rastreável, da
-            semente à exportação, assegurando qualidade constante em cada
-            lote.
+            {t.cadeiasProdutivas.subtitle}
           </p>
         </Reveal>
 
         <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {CULTURES.map((culture, i) => (
+          {t.cadeiasProdutivas.cultures.map((culture, i) => (
             <Reveal key={culture.name} delay={i * 80}>
               <article className="group relative flex h-full flex-col overflow-hidden rounded-[4px] bg-forest-950">
                 <div className="relative aspect-[16/11] w-full overflow-hidden">
                   <Image
-                    src={culture.image}
+                    src={CULTURE_IMAGES[i]}
                     alt={culture.name}
                     fill
                     sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 90vw"

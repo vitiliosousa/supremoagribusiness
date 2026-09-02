@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Spectral, Manrope, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
+import { LanguageProvider } from "./i18n/language-context";
 
 const spectral = Spectral({
   variable: "--font-display",
@@ -37,7 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <noscript>
           <style>{`[data-reveal]{opacity:1!important;transform:none!important;}`}</style>
         </noscript>
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );

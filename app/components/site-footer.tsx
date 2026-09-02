@@ -1,4 +1,7 @@
+"use client";
+
 import { Mail, Phone, MapPin } from "lucide-react";
+import { useLanguage } from "../i18n/language-context";
 
 function Facebook(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -29,35 +32,15 @@ function Linkedin(props: React.SVGProps<SVGSVGElement>) {
   );
 }
 
-const COLUMNS = [
-  {
-    title: "Produção",
-    links: [
-      { label: "Horticultura", href: "#producao" },
-      { label: "Fruticultura", href: "#producao" },
-      { label: "Projeto Integrado", href: "#producao" },
-      { label: "Cadeias Produtivas", href: "#cadeias" },
-    ],
-  },
-  {
-    title: "Exportação",
-    links: [
-      { label: "Controlo de Qualidade", href: "#exportacao" },
-      { label: "Certificações", href: "#exportacao" },
-      { label: "Logística Internacional", href: "#exportacao" },
-    ],
-  },
-  {
-    title: "Sustentabilidade",
-    links: [
-      { label: "Agricultura Sustentável", href: "#sustentabilidade" },
-      { label: "Gestão da Água", href: "#sustentabilidade" },
-      { label: "Comunidades", href: "#sustentabilidade" },
-    ],
-  },
+const COLUMN_HREFS = [
+  ["#producao", "#producao", "#producao", "#cadeias"],
+  ["#exportacao", "#exportacao", "#exportacao"],
+  ["#sustentabilidade", "#sustentabilidade", "#sustentabilidade"],
 ];
 
 export function SiteFooter() {
+  const { t } = useLanguage();
+
   return (
     <footer id="contacto" className="bg-forest-950 pt-24">
       <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
@@ -67,39 +50,39 @@ export function SiteFooter() {
               Supremo <span className="text-gold-500">Agribusiness</span>
             </p>
             <p className="mt-4 max-w-xs text-[0.9375rem] leading-relaxed text-white/60">
-              Cultivando Valor. Exportando o Futuro.
+              {t.footer.tagline}
             </p>
 
             <div className="mt-8 flex flex-col gap-3 text-[0.875rem] text-white/70">
               <span className="flex items-center gap-3">
                 <Mail size={16} strokeWidth={1.5} />
-                [email de contacto]
+                {t.footer.contactEmail}
               </span>
               <span className="flex items-center gap-3">
                 <Phone size={16} strokeWidth={1.5} />
-                [telefone de contacto]
+                {t.footer.contactPhone}
               </span>
               <span className="flex items-center gap-3">
                 <MapPin size={16} strokeWidth={1.5} />
-                [morada]
+                {t.footer.contactAddress}
               </span>
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8">
-            {COLUMNS.map((col) => (
+            {t.footer.columns.map((col, colIndex) => (
               <div key={col.title}>
                 <h4 className="text-[0.75rem] font-semibold uppercase tracking-widest text-gold-500">
                   {col.title}
                 </h4>
                 <ul className="mt-5 flex flex-col gap-3">
-                  {col.links.map((link) => (
-                    <li key={link.label}>
+                  {col.links.map((label, linkIndex) => (
+                    <li key={label}>
                       <a
-                        href={link.href}
+                        href={COLUMN_HREFS[colIndex][linkIndex]}
                         className="text-[0.875rem] text-white/65 hover:text-white"
                       >
-                        {link.label}
+                        {label}
                       </a>
                     </li>
                   ))}
@@ -111,7 +94,7 @@ export function SiteFooter() {
 
         <div className="flex flex-col items-center justify-between gap-6 py-8 sm:flex-row">
           <p className="text-[0.8125rem] text-white/45">
-            © {new Date().getFullYear()} Supremo Agribusiness. Todos os direitos reservados.
+            © {new Date().getFullYear()} Supremo Agribusiness. {t.footer.rights}
           </p>
           <div className="flex items-center gap-5">
             <a href="#" aria-label="Facebook" className="text-white/50 hover:text-gold-300">
